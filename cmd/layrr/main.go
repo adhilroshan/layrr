@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"os/signal"
+	"runtime"
 	"strings"
 	"syscall"
 	"time"
@@ -157,9 +158,23 @@ func ensureAPIKey(projectDir string) error {
 	return nil
 }
 
-// openBrowser opens the default browser on macOS
+// openBrowser opens the default browser cross-platform
 func openBrowser(url string) {
-	cmd := exec.Command("open", url)
+	var cmd *exec.Cmd
+
+	switch runtime.GOOS {
+	case "darwin":
+		cmd = exec.Command("open", url)
+	case "linux":
+		cmd = exec.Command("xdg-open", url)
+	case "windows":
+		cmd = exec.Command("cmd", "/c", "start", url)
+	default:
+		fmt.Fprintf(os.Stderr, "Unsupported platform: %s\n", runtime.GOOS)
+		fmt.Printf("Please manually open: %s\n", url)
+		return
+	}
+
 	if err := cmd.Start(); err != nil {
 		fmt.Fprintf(os.Stderr, "Failed to open browser: %v\n", err)
 		fmt.Printf("Please manually open: %s\n", url)

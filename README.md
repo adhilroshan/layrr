@@ -120,22 +120,39 @@ layrr -proxy-port 8888 -dir ~/projects/my-app
 
 ### Prerequisites
 
-- **macOS** (Intel or Apple Silicon)
+- **Operating System**: macOS, Linux, or Windows
 - **Claude Code** - [Install Claude Code](https://docs.claude.com/claude-code)
 - **Running dev server** - Any local web server (Vite, webpack, Next.js, etc.)
 
-**Note:** Go is only required if building from source. The install script downloads pre-built binaries.
+**Note:** Go is only required if building from source. The install scripts download pre-built binaries.
 
 ### Quick Install
+
+#### macOS / Linux
 
 ```bash
 curl -fsSL https://layrr.dev/install.sh | bash
 ```
 
 This will:
-- Auto-detect your architecture (Intel or Apple Silicon)
+- Auto-detect your OS and architecture (Intel/ARM)
 - Download the latest pre-built binary
 - Install to `/usr/local/bin/layrr`
+
+#### Windows
+
+```powershell
+# Download and run installer
+Invoke-WebRequest -Uri https://raw.githubusercontent.com/thetronjohnson/layrr/main/install.ps1 -OutFile install.ps1; .\install.ps1
+```
+
+Or download directly from [releases](https://github.com/thetronjohnson/layrr/releases) and add to PATH.
+
+This will:
+- Auto-detect your architecture (x64/ARM64)
+- Download the latest pre-built binary
+- Install to `%LOCALAPPDATA%\Programs\layrr`
+- Add to your PATH automatically
 
 ### Build from Source
 
